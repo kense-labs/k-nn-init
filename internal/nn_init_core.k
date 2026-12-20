@@ -1,4 +1,4 @@
-namespace core;
+namespace nn_init_core;
 
 import std;
 import math;

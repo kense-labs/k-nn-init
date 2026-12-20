@@ -2,7 +2,7 @@ namespace nn_init;
 
 import std;
 import math;
-import .internal.core;
+import .internal.nn_init_core;
 
 struct InitTensor {
     ok:      bool    = false,
@@ -31,7 +31,7 @@ fn init_weights(fan_in: i64, fan_out: i64, mode: i64, seed: i64) -> InitTensor {
     let n = fan_in * fan_out;
     var out = InitTensor { ok: true, rc: 0, count: n, bound: bnd, .. };
     for i in 0..n {
-        out.weights[i] = core::lcg_sym(st) * bnd;
+        out.weights[i] = nn_init_core::lcg_sym(st) * bnd;
     }
     return out;
 }
