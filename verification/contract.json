@@ -1,0 +1,8 @@
+{
+  "scope": "Xavier/Glorot 与 Kaiming/He 确定性权重初始化器，校验 fan_in/fan_out 并保证权重严格落在理论区间内。",
+  "domain": "初始化策略 0..2、fan_in/fan_out 维度组合共 24 组状态。",
+  "mutant": [
+    "    if mode < 0 || mode > 1 || fan_in < 1 || fan_out < 1 || fan_in * fan_out > 64 {",
+    "    if mode < 0 || mode >= 1 || fan_in < 1 || fan_out < 1 || fan_in * fan_out > 64 {"
+  ]
+}
