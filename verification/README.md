@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `d9e599939caecc1457ce450c484b144abd75ace4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c885c9380296f101167d80f11ee93e0e04b681ce`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Xavier/Glorot 与 Kaiming/He 确定性权重初始化器，校验 fan_in/fan_out 并保证权重严格落在理论区间内。
 - [独立判据及枚举](model.k) 生成 18 个观察值，期望为真的有 8 个，为假的有 10 个。
 - 输入边界为初始化策略 0..2、fan_in/fan_out 维度组合共 24 组状态。
