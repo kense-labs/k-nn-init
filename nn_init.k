@@ -12,13 +12,13 @@ struct InitTensor {
     weights: f64[64] = [0.0; 64],
 }
 
-fn init_diagnostic(rc: i64) -> const u8[:] {
+inline fn init_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid init mode (0=Xavier, 1=He) or fan dimensions";
 }
 
 // mode: 0=Xavier Uniform [-sqrt(6/(in+out)), +], 1=He Uniform [-sqrt(6/in), +]
-fn init_weights(fan_in: i64, fan_out: i64, mode: i64, seed: i64) -> InitTensor {
+inline fn init_weights(fan_in: i64, fan_out: i64, mode: i64, seed: i64) -> InitTensor {
     if mode < 0 || mode > 1 || fan_in < 1 || fan_out < 1 || fan_in * fan_out > 64 {
         return InitTensor { ok: false, rc: 1, .. };
     }
